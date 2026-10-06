@@ -709,6 +709,10 @@
   --season-color: var(--color-tertiary);
 }
 
+.events-season-group--autumn {
+  --season-color: #DD6CD6;
+}
+
 @media (max-width: 768px) {
   .events-season-group {
     max-width: 100%;
@@ -799,6 +803,21 @@
 .event-card__subtitle {
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
+}
+
+.event-card__description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  margin: var(--spacing-xs) 0 0;
+}
+
+.event-card__speakers {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-top: var(--spacing-xs);
 }
 
 .event-card__meta {

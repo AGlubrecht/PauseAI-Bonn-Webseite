@@ -1,6 +1,7 @@
 {#
   Event card component.
   Expects `event` with: date, title, subtitle  (status derived from date)
+  Optional: description, speakers (array of strings)
   Expects `time`, `location` from caller (events.time, events.location).
   Date format: "2026-03-18"
 #}
@@ -20,6 +21,14 @@
       <div class="event-card__title">{{ event.title }}</div>
       {% if event.subtitle %}
         <div class="event-card__subtitle">{{ event.subtitle }}</div>
+      {% endif %}
+      {% if event.description %}
+        <p class="event-card__description">{{ event.description }}</p>
+      {% endif %}
+      {% if event.speakers %}
+        <div class="event-card__speakers">
+          {% for speaker in event.speakers %}<span>{{ speaker }}</span>{% endfor %}
+        </div>
       {% endif %}
       <div class="event-card__meta">{{ event.time or time }} · {{ event.location or location }}</div>
       {% if status == 'upcoming' %}

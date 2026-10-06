@@ -1,6 +1,6 @@
 {
   "seriesTitle": "Veranstaltungen",
-  "seriesDescription": "Wöchentliche Vortragsabende zu KI-Risiken, Grundlagen und Regulierung. Offen für alle Interessierten.",
+  "seriesDescription": "Vortragsabende, Diskussionen und Stammtische zu KI-Risiken, Grundlagen und Regulierung. Offen für alle Interessierten.",
   "time": "18 Uhr",
   "defaultEventTime": "18:00",
   "location": "Adenauerallee 63 (Haupteingang)",
@@ -16,6 +16,10 @@
     {
       "id": "stammtisch",
       "label": "Sommer-Stammtisch"
+    },
+    {
+      "id": "autumn",
+      "label": "Autumn Series"
     }
   ],
   "events": [
@@ -183,6 +187,95 @@
       "title": "Sommer-Stammtisch",
       "subtitle": "Planung Wintersemester",
       "season": "stammtisch",
+      "location": "Zartbitter Café, Argelanderstraße 24"
+    },
+    {
+      "date": "2026-10-14",
+      "title": "PauseAI Stammtisch",
+      "subtitle": "",
+      "season": "autumn",
+      "location": "Zartbitter Café, Argelanderstraße 24"
+    },
+    {
+      "date": "2026-10-16",
+      "title": "If anyone builds it, everyone dies",
+      "subtitle": "Semesterauftakt",
+      "description": "Warum warnen KI-Forscher vor dem Ende der Menschheit? Was macht PauseAI? Und was hat das mit Bonn zu tun?",
+      "speakers": ["Adrian Glubrecht"],
+      "season": "autumn",
+      "location": "Hörsaal VIII, Universitätshauptgebäude"
+    },
+    {
+      "date": "2026-10-22",
+      "title": "Wie wird KI gezüchtet?",
+      "subtitle": "Ein systemischer Blick",
+      "description": "Was geht in KI-Systemen vor? Wie schnell wird KI besser? Warum verbraucht KI so viele Ressourcen?",
+      "speakers": ["Paul Neumann"],
+      "season": "autumn",
+      "location": "Evangelischer Kirchenpavillon, Kaiserplatz 1a"
+    },
+    {
+      "date": "2026-10-28",
+      "title": "PauseAI Stammtisch",
+      "subtitle": "",
+      "season": "autumn",
+      "location": "Zartbitter Café, Argelanderstraße 24"
+    },
+    {
+      "date": "2026-11-04",
+      "title": "Maschineller Selbsterhaltungstrieb",
+      "subtitle": "Eine neue Gefahr für die Menschheit",
+      "description": "Seit wann streben KI-Systeme nach Macht und Kontrolle? Wie gelingt es ihnen, ihre Ziele zu verbergen? Warum können wir nicht einfach den Stecker ziehen?",
+      "speakers": ["David Göckede"],
+      "season": "autumn",
+      "time": "18:30 Uhr",
+      "eventTime": "18:30",
+      "location": "Evangelischer Kirchenpavillon, Kaiserplatz 1a"
+    },
+    {
+      "date": "2026-11-11",
+      "title": "PauseAI Stammtisch",
+      "subtitle": "",
+      "season": "autumn",
+      "location": "Zartbitter Café, Argelanderstraße 24"
+    },
+    {
+      "date": "2026-11-17",
+      "title": "Building the Pause Button",
+      "subtitle": "Entwurf eines internationalen Abkommens",
+      "description": "Wie lässt sich ein KI-Wettrüsten aufhalten? Wie sieht ein Abkommen aus, auf das sich USA, China und Co. einigen könnten? Und wie prüft man dessen Einhaltung?",
+      "speakers": ["Adrian Glubrecht"],
+      "season": "autumn",
+      "time": "18:30 Uhr",
+      "eventTime": "18:30",
+      "location": "Evangelischer Kirchenpavillon, Kaiserplatz 1a"
+    },
+    {
+      "date": "2026-11-25",
+      "title": "PauseAI Stammtisch",
+      "subtitle": "",
+      "season": "autumn",
+      "location": "Zartbitter Café, Argelanderstraße 24"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Panel-Gespräch",
+      "subtitle": "Wie können wir die Kontrolle über KI behalten?",
+      "speakers": [
+        "Florian Mai – AI Safety Research Group Leader",
+        "Adrian Glubrecht – PauseAI Bonn",
+        "Prof. Volker Kronenberg – CASSIS-Direktor"
+      ],
+      "season": "autumn",
+      "time": "15 Uhr",
+      "eventTime": "15:00",
+      "location": "Hörsaal VIII, Universitätshauptgebäude"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "PauseAI Stammtisch",
+      "subtitle": "",
+      "season": "autumn",
       "location": "Zartbitter Café, Argelanderstraße 24"
     }
   ]
