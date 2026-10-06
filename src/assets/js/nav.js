@@ -46,16 +46,6 @@
   var scrollWrapper = document.querySelector('.section--events .events-scroll');
   if (!scrollWrapper) return;
 
-  // Position inner scroll to first upcoming event on load (without scrolling the page)
-  var firstUpcoming = scrollWrapper.querySelector('.event-card:not(.event-card--past)');
-  if (firstUpcoming) {
-    requestAnimationFrame(function () {
-      scrollWrapper.style.overflowY = 'auto';
-      scrollWrapper.scrollTop = firstUpcoming.offsetTop - scrollWrapper.offsetTop - 16;
-      scrollWrapper.style.overflowY = '';
-    });
-  }
-
   var shadowWrap = document.querySelector('.section--events .events-shadow-wrap');
   var eventsSection = document.querySelector('.section--events');
   var active = false;

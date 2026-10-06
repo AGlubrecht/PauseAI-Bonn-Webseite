@@ -24,10 +24,24 @@
     var nextCard = document.querySelector('.event-card[data-event-date="' + nextEvent.date + '"]');
     var scrollContainer = document.querySelector('.events-scroll');
     if (nextCard && scrollContainer) {
-      requestAnimationFrame(function () {
-        var cardTop = nextCard.getBoundingClientRect().top;
+      // If the card opens its season group, align the group instead so the
+      // season label above the card stays visible.
+      var group = nextCard.parentElement;
+      var anchor = group.classList.contains('events-season-group') && group.firstElementChild === nextCard
+        ? group : nextCard;
+      var alignNextCard = function () {
+        var cardTop = anchor.getBoundingClientRect().top;
         var containerTop = scrollContainer.getBoundingClientRect().top;
         scrollContainer.scrollTop = scrollContainer.scrollTop + cardTop - containerTop - 16;
+      };
+      // Card heights only settle once stylesheets and the swapped-in web font
+      // have loaded, so measure after both.
+      var whenLoaded = document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise(function (resolve) { window.addEventListener('load', resolve); });
+      var whenFonts = document.fonts ? document.fonts.ready : Promise.resolve();
+      Promise.all([whenLoaded, whenFonts]).then(function () {
+        requestAnimationFrame(alignNextCard);
       });
     }
   }
