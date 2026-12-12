@@ -20,6 +20,10 @@
     {
       "id": "autumn",
       "label": "Autumn Series"
+    },
+    {
+      "id": "winter",
+      "label": "Winter Series"
     }
   ],
   "events": [
@@ -277,6 +281,50 @@
       "subtitle": "",
       "season": "autumn",
       "location": "Zartbitter Café, Argelanderstraße 24"
+    },
+    {
+      "date": "2027-01-13",
+      "title": "PauseAI Stammtisch",
+      "subtitle": "",
+      "season": "winter",
+      "location": "Ort folgt"
+    },
+    {
+      "date": "2027-01-27",
+      "title": "PauseAI Stammtisch",
+      "subtitle": "",
+      "season": "winter",
+      "location": "Ort folgt"
+    },
+    {
+      "date": "2027-02-10",
+      "title": "PauseAI Stammtisch",
+      "subtitle": "",
+      "season": "winter",
+      "location": "Ort folgt"
+    },
+    {
+      "date": "2027-02-24",
+      "title": "PauseAI Stammtisch",
+      "subtitle": "",
+      "season": "winter",
+      "location": "Ort folgt"
+    },
+    {
+      "date": "2027-02-27",
+      "title": "PauseCon 2027",
+      "subtitle": "Training, Vorträge, Panel und Lobbytag im Parlament",
+      "season": "winter",
+      "time": "bis 2. März",
+      "eventTime": "10:00",
+      "location": "London"
+    },
+    {
+      "date": "2027-03-10",
+      "title": "PauseAI Stammtisch",
+      "subtitle": "",
+      "season": "winter",
+      "location": "Ort folgt"
     }
   ]
 }
