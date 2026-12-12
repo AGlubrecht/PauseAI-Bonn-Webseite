@@ -3,11 +3,130 @@
    All use theme variables (var(--color-*), etc.)
    ============================================ */
 
+/* ===== SITE BANNER ===== */
+/* Fixed red call-to-action strip above the nav.
+   Dismissal adds .banner-dismissed to <html> (see base.njk). */
+
+:root {
+  --banner-height: 0px;
+  --banner-red: #E53935;
+}
+
+.has-banner {
+  --banner-height: 34px;
+}
+
+.banner-dismissed .has-banner {
+  --banner-height: 0px;
+}
+
+.banner-dismissed .site-banner {
+  display: none;
+}
+
+.site-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 101;
+  height: var(--banner-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--banner-red);
+  overflow: hidden;
+}
+
+.site-banner__link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  padding: 0 var(--spacing-sm);
+  color: #fff;
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+
+.site-banner__link:hover {
+  color: #fff;
+}
+
+.site-banner__label {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-banner__label--short {
+  display: none;
+}
+
+.site-banner__detail {
+  opacity: 0.85;
+}
+
+.site-banner__detail::before {
+  content: '· ';
+}
+
+.site-banner__arrow {
+  transition: transform var(--transition);
+}
+
+.site-banner__link:hover .site-banner__arrow {
+  transform: translateX(3px);
+}
+
+.site-banner__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--banner-height);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.site-banner__close:hover {
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .site-banner {
+    padding-right: var(--banner-height);
+  }
+
+  .site-banner__detail {
+    display: none;
+  }
+
+  .site-banner__label:has(+ .site-banner__label--short) {
+    display: none;
+  }
+
+  .site-banner__label--short {
+    display: inline;
+  }
+
+}
+
 /* ===== NAVIGATION ===== */
 
 .nav {
   position: fixed;
-  top: 0;
+  top: var(--banner-height);
   left: 0;
   right: 0;
   z-index: 100;
@@ -242,8 +361,8 @@
 
   /* Expand nav to full screen when menu open */
   .nav--menu-open {
-    height: 100vh;
-    height: 100dvh;
+    height: calc(100vh - var(--banner-height));
+    height: calc(100dvh - var(--banner-height));
     display: flex;
     flex-direction: column;
     border-bottom-color: transparent;
@@ -302,7 +421,7 @@
 .hero {
   background-color: var(--color-bg-dark);
   color: var(--color-text-on-dark);
-  padding: calc(var(--nav-height) + var(--spacing-xxl)) 0 var(--spacing-xxl);
+  padding: calc(var(--nav-height) + var(--banner-height) + var(--spacing-xxl)) 0 var(--spacing-xxl);
   text-align: left;
   min-height: 100vh;
   min-height: 100svh;
@@ -466,7 +585,7 @@
   .hero {
     min-height: 100vh;
     min-height: 100svh;
-    padding-top: var(--nav-height-mobile);
+    padding-top: calc(var(--nav-height-mobile) + var(--banner-height));
     padding-bottom: var(--spacing-lg);
   }
 
@@ -711,6 +830,10 @@
 
 .events-season-group--autumn {
   --season-color: #DD6CD6;
+}
+
+.events-season-group--winter {
+  --season-color: #E53935;
 }
 
 @media (max-width: 768px) {
@@ -995,18 +1118,18 @@
 /* ===== LEGAL PAGES ===== */
 
 .legal-page {
-  padding-top: calc(var(--nav-height) + var(--spacing-xxl));
+  padding-top: calc(var(--nav-height) + var(--banner-height) + var(--spacing-xxl));
 }
 
 @media (max-width: 768px) {
   .legal-page {
-    padding-top: calc(var(--nav-height-mobile) + var(--spacing-xl));
+    padding-top: calc(var(--nav-height-mobile) + var(--banner-height) + var(--spacing-xl));
   }
 }
 
 @media (max-width: 480px) {
   .legal-page {
-    padding-top: calc(var(--nav-height-mobile) + var(--spacing-lg));
+    padding-top: calc(var(--nav-height-mobile) + var(--banner-height) + var(--spacing-lg));
   }
 }
 

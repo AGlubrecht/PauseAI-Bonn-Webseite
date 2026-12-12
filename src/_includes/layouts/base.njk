@@ -19,13 +19,33 @@
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32x32.png' | url }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon-16x16.png' | url }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | url }}">
+  {% if site.banner %}
+  <script>
+    try {
+      if (localStorage.getItem('bannerDismissed') === {{ site.banner.href | dump | safe }}) {
+        document.documentElement.classList.add('banner-dismissed');
+      }
+    } catch (e) {}
+  </script>
+  {% endif %}
 </head>
 {% from "components/logo.njk" import logo %}
-<body>
+<body{% if site.banner %} class="has-banner"{% endif %}>
   <div class="site">
 
     {# ===== HEADER / NAV ===== #}
     <header>
+      {% if site.banner %}
+        <div class="site-banner">
+          <a href="{{ site.banner.href }}" class="site-banner__link" target="_blank" rel="noopener">
+            <span class="site-banner__label">{{ site.banner.label }}</span>
+            {% if site.banner.shortLabel %}<span class="site-banner__label site-banner__label--short">{{ site.banner.shortLabel }}</span>{% endif %}
+            {% if site.banner.detail %}<span class="site-banner__detail">{{ site.banner.detail }}</span>{% endif %}
+            <span class="site-banner__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <button type="button" class="site-banner__close" aria-label="Banner schließen" data-banner-key="{{ site.banner.href }}">&times;</button>
+        </div>
+      {% endif %}
       <nav class="nav" role="navigation" aria-label="Hauptnavigation">
         <div class="nav__inner">
           <a href="{{ '/' | url }}" class="nav__brand">

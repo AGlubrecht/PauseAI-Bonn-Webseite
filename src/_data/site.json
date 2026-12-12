@@ -3,6 +3,12 @@
   "description": "Lokale Gruppe von PauseAI in Bonn — Wir setzen uns für sichere KI-Entwicklung und internationale Regulierung ein.",
   "lang": "de",
   "url": "",
+  "banner": {
+    "label": "Jetzt für die PauseCon 2027 bewerben",
+    "shortLabel": "Jetzt zur PauseCon bewerben",
+    "detail": "27. Feb – 2. März · London",
+    "href": "https://pauseai.uk/pausecon-uk-2027"
+  },
   "nav": [
     { "label": "Events", "href": "#events" },
     { "label": "Links", "href": "#links" },

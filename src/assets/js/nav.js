@@ -33,8 +33,8 @@
     // Hero is intersecting the viewport top (where the nav sits)
     nav.classList.toggle('nav--on-dark', entries[0].isIntersecting);
   }, {
-    // Only observe the strip where the nav bar sits (top of viewport)
-    rootMargin: '0px 0px -' + (window.innerHeight - nav.offsetHeight) + 'px 0px',
+    // Only observe the strip where the nav bar sits (top of viewport, below the banner if any)
+    rootMargin: '0px 0px -' + (window.innerHeight - nav.getBoundingClientRect().bottom) + 'px 0px',
     threshold: 0
   });
 
@@ -105,4 +105,17 @@
     }
     lastScrollY = currentY;
   }, { passive: true });
+})();
+
+// Site banner: close button hides it and remembers that for this banner link
+(function () {
+  var close = document.querySelector('.site-banner__close');
+  if (!close) return;
+
+  close.addEventListener('click', function () {
+    document.documentElement.classList.add('banner-dismissed');
+    try {
+      localStorage.setItem('bannerDismissed', close.getAttribute('data-banner-key'));
+    } catch (e) {}
+  });
 })();
